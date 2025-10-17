@@ -1,0 +1,143 @@
+:host {
+  display: block;
+  height: 100%;
+}
+
+.layout {
+  height: 100vh;
+  background-color: var(--mat-sys-background);
+}
+
+.app-sidenav {
+  width: 280px;
+  border-right: 1px solid var(--mat-sys-outline-variant);
+  display: flex;
+  flex-direction: column;
+  color: var(--mat-sys-on-surface);
+}
+
+.sidenav-header {
+  padding: 1.5rem 1.5rem 1rem;
+  display: grid;
+  gap: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+.brand-abbr {
+  display: grid;
+  place-items: center;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+  font-weight: 600;
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  letter-spacing: 0.08em;
+}
+
+.brand-title {
+  font: var(--mat-sys-title-large);
+  margin: 0;
+}
+
+.brand-subtitle {
+  font: var(--mat-sys-body-small);
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+}
+
+.user-pill mat-icon {
+  font-size: 20px;
+}
+
+.user-name {
+  display: block;
+  font: var(--mat-sys-title-small);
+}
+
+.user-role {
+  display: block;
+  font: var(--mat-sys-body-small);
+  opacity: 0.8;
+}
+
+mat-nav-list {
+  flex: 1;
+}
+
+a[mat-list-item] {
+  border-radius: 12px;
+  margin: 0.25rem 1rem;
+}
+
+a[mat-list-item].active {
+  background: var(--mat-sys-primary-container);
+}
+
+.item-caption {
+  font: var(--mat-sys-body-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.sidenav-footer {
+  padding: 1rem 1.5rem 1.5rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.app-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.toolbar-title {
+  font: var(--mat-sys-title-large);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.content {
+  padding: 1.5rem 2rem 2.5rem;
+  min-height: calc(100vh - 64px);
+  background: color-mix(in srgb, var(--mat-sys-surface) 92%, black 8%);
+}
+
+.mobile-toggle {
+  display: none;
+}
+
+@media (max-width: 959px) {
+  .app-sidenav {
+    width: min(85vw, 320px);
+  }
+
+  .mobile-toggle {
+    display: inline-flex;
+  }
+
+  .toolbar-title {
+    font: var(--mat-sys-title-medium);
+  }
+
+  .content {
+    padding: 1.5rem;
+  }
+}
