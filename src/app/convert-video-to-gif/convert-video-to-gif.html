@@ -1,0 +1,88 @@
+<section class="video-converter">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Convert video to GIF</mat-card-title>
+      <mat-card-subtitle>
+        Upload an MP4, MOV, or WebM video to produce a short looping GIF for quick sharing.
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="dropzone" [class.dropzone--active]="isDragOver()" (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave()" (drop)="onDrop($event)">
+        <ng-container *ngIf="!videoPreviewUrl(); else preview">
+          <mat-icon>video_library</mat-icon>
+          <p>
+            Drag & drop a video or
+            <button type="button" mat-button color="primary" (click)="fileInput?.click()">
+              choose a file
+            </button>
+          </p>
+          <p class="hint">Max 50 MB. Supported formats: MP4, MOV, WebM.</p>
+          <input #fileInput type="file" accept="video/*" (change)="onFileSelected($event)" hidden />
+        </ng-container>
+        <ng-template #preview>
+          <figure class="preview" #videoContainer>
+            <video #previewVideo [src]="videoPreviewUrl()!" controls playsinline preload="metadata"
+              [attr.poster]="posterFrame() ?? null"></video>
+            <figcaption>
+              <strong>{{ selectedFile()?.name }}</strong>
+              <span>{{ fileInfo() }}</span>
+            </figcaption>
+          </figure>
+          <button mat-icon-button type="button" class="clear-button" (click)="clearSelection()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </ng-template>
+      </div>
+    </mat-card-content>
+
+    <mat-card-content *ngIf="videoMeta()">
+      <div class="options">
+        <div class="option">
+          <label>Output frame count</label>
+          <mat-select [(value)]="framesPerGif">
+            <mat-option [value]="12">12 frames (fast, lighter)</mat-option>
+            <mat-option [value]="24">24 frames (balanced)</mat-option>
+            <mat-option [value]="36">36 frames (smoother)</mat-option>
+          </mat-select>
+        </div>
+      </div>
+    </mat-card-content>
+
+    <mat-divider></mat-divider>
+
+    <mat-card-actions align="end">
+      <button mat-stroked-button color="primary" type="button" [disabled]="!selectedFile() || isConverting()"
+        (click)="convertToGif()">
+        <mat-icon>movie_filter</mat-icon>
+        Convert to GIF
+      </button>
+    </mat-card-actions>
+
+    <mat-card-content *ngIf="isConverting()">
+      <div class="progress">
+        <mat-progress-bar mode="determinate" [value]="progress()"></mat-progress-bar>
+        <p>Encoding GIF… {{ progress() | number: '1.0-0' }}%</p>
+      </div>
+    </mat-card-content>
+
+    <mat-card-content *ngIf="gifResult()">
+      <h3>Result</h3>
+      <div class="result">
+        <img [src]="gifResult()!" alt="Generated GIF preview" />
+        <div class="result-actions">
+          <button mat-flat-button color="primary" type="button" (click)="downloadResult()">
+            <mat-icon>download</mat-icon>
+            Download GIF
+          </button>
+          <button mat-stroked-button color="primary" type="button" matTooltip="Copy GIF data URL"
+            (click)="copyResult()">
+            <mat-icon>content_copy</mat-icon>
+            Copy link
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</section>

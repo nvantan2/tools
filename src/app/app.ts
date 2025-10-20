@@ -47,6 +47,18 @@ export class App {
     { label: 'Dashboard', icon: 'dashboard', link: '/' },
     { label: 'Pages', icon: 'description', link: '/pages', caption: 'Manage structured content' },
     { label: 'Media Library', icon: 'collections', link: '/media', caption: 'Assets & uploads' },
+    {
+      label: 'Convert Image to GIF',
+      icon: 'gif_box',
+      link: '/convert-image-to-gif',
+      caption: 'Generate GIFs in the browser'
+    },
+    {
+      label: 'Convert Video to GIF',
+      icon: 'switch_video',
+      link: '/convert-video-to-gif',
+      caption: 'Turn clips into looping GIFs'
+    },
     { label: 'Settings', icon: 'settings', link: '/settings', caption: 'Site configuration' }
   ];
 

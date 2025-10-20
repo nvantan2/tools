@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
@@ -53,7 +53,7 @@ type StatCard = {
       </header>
 
       <section class="stats-grid">
-        <mat-card *ngFor="let stat of stats" class="stat-card" [ngClass]="stat.tone">
+        <mat-card *ngFor="let stat of stats()" class="stat-card" [ngClass]="stat.tone">
           <div class="stat-icon">
             <mat-icon>{{ stat.icon }}</mat-icon>
           </div>
@@ -250,8 +250,10 @@ type StatCard = {
     }
   `
 })
-export class Dashboard {
-  protected readonly stats: StatCard[] = [
+export class Dashboard implements OnInit, AfterViewInit, OnDestroy {
+  private refreshIntervalId?: ReturnType<typeof setInterval>;
+
+  protected readonly stats = signal<StatCard[]>([
     {
       label: 'Published pages',
       value: '24',
@@ -273,7 +275,7 @@ export class Dashboard {
       icon: 'cloud_upload',
       tone: 'tertiary'
     }
-  ];
+  ]);
 
   protected readonly activity: ActivityItem[] = [
     {
@@ -301,4 +303,29 @@ export class Dashboard {
     { title: 'Press release – product launch', updated: 'Updated 6 hours ago' },
     { title: 'Knowledge base: onboarding checklist', updated: 'Updated yesterday' }
   ];
+
+  ngOnInit(): void {
+    // Simulate live stat updates so lifecycle usage is observable.
+    this.refreshIntervalId = setInterval(() => {
+      this.stats.update(current =>
+        current.map((stat, index) =>
+          index === 0
+            ? {
+                ...stat,
+                value: (Number(stat.value) + 1).toString(),
+                change: `+${Math.floor(Math.random() * 5) + 1} today`
+              }
+            : stat
+        )
+      );
+    }, 15000);
+  }
+
+  ngAfterViewInit(): void {
+    console.debug('Dashboard view initialized');
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.refreshIntervalId);
+  }
 }
